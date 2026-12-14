@@ -2,11 +2,9 @@ name: Her akşam 21.00'de paylaş
 
 on:
   schedule:
-    # GitHub bu repoda cron event'lerini saatlerce geciktirebildiği için istekler
-    # öğleden sonra başlar. Uygulama 21:00'dan erken gelenleri güvenle reddeder;
-    # 21:00'dan sonra ulaşan ilk event paylaşır ve günlük kilidi kapatır.
-    # GitHub cron UTC kullanır; Türkiye UTC+3'tür.
-    - cron: "12,27,42,57 12-20 * * *"
+    # GitHub cron event'lerini saatlerce geciktirebildiğinden bütün gün denenir.
+    # 21:00'dan erken gelenler atlanır; günlük kilit çift paylaşımı önler.
+    - cron: "12,27,42,57 * * * *"
   workflow_dispatch:
 
 permissions:

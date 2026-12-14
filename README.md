@@ -106,7 +106,7 @@ Every quote must be no longer than 280 characters and have a direct HTTPS source
 
 ## Automation safety
 
-- Schedule events are requested every fifteen minutes from 15:12 through 23:57 Istanbul time. Early deliveries exit safely; the first delivery at or after 21:00 publishes.
+- Schedule events are requested every fifteen minutes throughout the day. Early deliveries exit safely; the first delivery at or after 21:00 publishes. GitHub may delay or drop scheduled events, so the time of publication is not guaranteed.
 - A persisted daily lock allows only one successful post per Istanbul calendar day.
 - A standalone schedule workflow runs the complete post job directly, independent from push and manual runs.
 - Runs delayed past midnight exit without publishing the next day's quote early.
